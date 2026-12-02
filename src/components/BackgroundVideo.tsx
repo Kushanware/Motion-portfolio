@@ -10,7 +10,7 @@ export default function BackgroundVideo({ customSrc, onCustomVideoLoaded }: Back
   const prevXRef = useRef<number | null>(null);
   const targetTimeRef = useRef<number>(0);
   const isSeekingRef = useRef<boolean>(false);
-  const [videoSrc, setVideoSrc] = useState<string>(customSrc || '/aria_optimized_v2.mp4');
+  const [videoSrc, setVideoSrc] = useState<string>(customSrc || '/aria.mp4');
 
   // Keep videoSrc synced with customSrc prop if changed externally
   useEffect(() => {
@@ -174,8 +174,9 @@ export default function BackgroundVideo({ customSrc, onCustomVideoLoaded }: Back
       ref={videoRef}
       id="hero-background-video"
       src={videoSrc}
+      poster="/aria-poster.webp"
       playsInline
-      preload="auto"
+      preload="metadata"
       muted
       className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none select-none object-[25%_center] md:object-[35%_center] lg:object-[70%_center]"
     />

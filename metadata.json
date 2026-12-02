@@ -1,6 +1,6 @@
 {
   "name": "Mainframe",
-  "description": "Portfolio of Kushkumar Shanware — Information Technology student at Priyadarshini College of Engineering, Nagpur. Specializing in C++, computer vision with MediaPipe, Gemini Nano, and multimodal AI pipelines.",
+  "description": "Portfolio of Kushkumar Shanware — Information Technology student at Priyadarshini College of Engineering, Nagpur. Specializing in C++, computer vision with MediaPipe, on-device AI, and multimodal AI pipelines.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

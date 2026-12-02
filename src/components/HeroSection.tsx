@@ -11,7 +11,7 @@ export default function HeroSection({ onPillClick }: HeroSectionProps) {
 
   // Typewriter hook
   const { displayed, done } = useTypewriter(
-    'IT Engineer & Builder. Specializing in C++, computer vision with MediaPipe, and on-device Gemini AI pipelines. What are we building together?',
+    'Final-year B.Tech IT student building AI & software systems, now learning DevOps. Seeking a 6-month internship starting Dec 2026.',
     34,
     500
   );
@@ -51,6 +51,15 @@ export default function HeroSection({ onPillClick }: HeroSectionProps) {
       {/* Content Container */}
       <div id="hero-content-container" className="max-w-xl relative z-10 mx-auto lg:ml-auto lg:mx-0 flex flex-col items-center lg:items-start text-center lg:text-left bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
         
+        {/* Availability Badge */}
+        <div
+          id="hero-availability-badge"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/35 text-emerald-300 text-xs font-mono mb-5"
+        >
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
+          <span>Available Dec 2026 &ndash; May 2027 &middot; 6-month DevOps internship</span>
+        </div>
+
         {/* 1. Intro label */}
         <div
           id="hero-intro-label"
@@ -99,11 +108,11 @@ export default function HeroSection({ onPillClick }: HeroSectionProps) {
           {/* 4 White pill buttons */}
           <button
             type="button"
-            id="pill-bug"
-            onClick={() => handlePillClick('BUG: AI Accessibility')}
+            id="pill-fga"
+            onClick={() => handlePillClick('FGA: AI Accessibility')}
             className="action-pill inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[15px] px-5 py-[0.4em] mx-[0.2em] mb-[0.4em] whitespace-nowrap font-medium"
           >
-            BUG: AI Accessibility
+            FGA: AI Accessibility
           </button>
 
           <button
@@ -135,7 +144,7 @@ export default function HeroSection({ onPillClick }: HeroSectionProps) {
 
           <a
             id="pill-view-resume"
-            href="https://drive.google.com/file/d/1XTxzlmZCFvgsci8d8vGV29ch-azxHFxQ/view?usp=sharing"
+            href="/Kushkumar_Shanware_Resume.pdf"
             target="_blank"
             rel="noreferrer"
             className="action-pill inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[15px] px-5 py-[0.4em] mx-[0.2em] mb-[0.4em] whitespace-nowrap font-medium hover:bg-black hover:text-white transition-colors"

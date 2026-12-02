@@ -6,6 +6,22 @@ interface ContentSectionsProps {
   onOpenModal: (topic: string) => void;
 }
 
+function GitHubButton({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-full border border-white/25 text-white/85 font-medium hover:bg-white hover:text-black transition-colors"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+      </svg>
+      <span>GitHub</span>
+    </a>
+  );
+}
+
 export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
@@ -101,39 +117,59 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             
-            {/* Project 1: BUG */}
+            {/* Project 1: FGA */}
             <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 flex flex-col justify-between hover:border-white/40 transition-colors duration-300 group">
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-white/40 mb-3">
-                  <span>FINAL YEAR CAPSTONE // ONGOING</span>
-                  <span className="text-white/70 font-semibold px-2 py-0.5 rounded bg-white/10">IN PRODUCTION</span>
+                  <span>FINAL YEAR CAPSTONE // PUBLISHED</span>
+                  <span className="text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-950/40 border border-emerald-500/20">IJRPR PAPER</span>
                 </div>
                 <h3 className="text-2xl font-medium text-white mb-2 group-hover:text-white transition-colors">
-                  BUG: Browsing Using Gestures
+                  FGA: Face Gesture Assistance
                 </h3>
                 <div className="text-xs font-mono text-white/50 mb-3">
-                  AI Accessibility Engine &bull; Chrome Extension
+                  Offline Multimodal Desktop Control System &bull; Python &amp; PySide6
                 </div>
-                <p className="text-sm text-white/65 leading-relaxed mb-6">
-                  Hands-free web interaction engine utilizing MediaPipe to detect 468+ facial landmarks and estimate 3D head orientation (yaw &amp; pitch) for smooth cursor navigation. Integrates Web Speech API voice-parsing logic and on-device Gemini Nano to process hovered DOM elements with zero server data leakage.
+                <p className="text-sm text-white/65 leading-relaxed mb-4">
+                  Fully offline, hands-free desktop control system enabling touchless computing through facial gestures and voice commands. Combines OpenCV and 468-landmark MediaPipe tracking (nose-bridge cursor control &amp; mouth-open clicking) with WebRTC noise suppression, Silero VAD, and local Sherpa-ONNX/Whisper ASR—arbitrated by a Multimodal Intent Manager with adaptive calibration and PySide6 GUI safety dialogs.
                 </p>
+                <div className="mb-5 p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-white/75 leading-relaxed">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-white/45 block mb-1">
+                    Published Paper
+                  </span>
+                  &ldquo;FGA: Face Gesture Assistance&rdquo;, IJRPR Vol 7 Issue 10, Oct 2026, pp. 7954&ndash;7960 &bull;{' '}
+                  <a
+                    href="https://doi.org/10.55248/gengpi.07.1026.34047"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline text-emerald-300 hover:text-emerald-200 transition-colors font-mono"
+                  >
+                    DOI: 10.55248/gengpi.07.1026.34047
+                  </a>
+                </div>
                 <div className="flex flex-wrap gap-2 text-xs text-white/60 mb-6">
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Python</span>
                   <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">MediaPipe</span>
-                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">FaceMesh</span>
-                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Web Speech API</span>
-                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Gemini Nano</span>
-                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Chrome Extension API</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">OpenCV</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">PySide6</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Silero VAD</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Sherpa-ONNX</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">PyAutoGUI</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">On-device AI</span>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-white/50">HEAD POSE TRACKING + LOCAL AI</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('Project: BUG (Browsing Using Gestures)')}
-                  className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
-                >
-                  View Details
-                </button>
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-white/50">OFFLINE FACE + VOICE CONTROL</span>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/maj-afe/Group-7-s-Projects-Repository" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: FGA (Face Gesture Assistance)')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -161,15 +197,18 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                   <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Prompt Engineering</span>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-mono text-white/50">ZERO STORAGE &bull; HIGH ACCURACY</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('Project: ResumeCheck Pro')}
-                  className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
-                >
-                  View Details
-                </button>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/Resume-Analyzer-" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: ResumeCheck Pro')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -196,15 +235,18 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                   <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Transaction Pipelines</span>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-mono text-white/50">SHARDEUM MINI HACKATHON</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('Project: Shardeum PayFi Hub')}
-                  className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
-                >
-                  View Details
-                </button>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/dapp" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: Shardeum PayFi Hub')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -231,42 +273,164 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                   <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Smart Grids</span>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-mono text-white/50">GDG NAGPUR COLLABORATION</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('Project: Smart Energy Theft Detection')}
-                  className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
-                >
-                  View Details
-                </button>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/smart-grid" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: Smart Energy Theft Detection')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Project 5: Bookshop Management System */}
-            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 flex flex-col justify-between hover:border-white/40 transition-colors duration-300 md:col-span-2 group">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-                <div className="max-w-2xl">
-                  <div className="flex items-center gap-3 text-xs font-mono text-white/40 mb-3">
-                    <span>SYSTEMS PROGRAMMING</span>
-                    <span>&bull;</span>
-                    <span>C++ &amp; OBJECT-ORIENTED PROGRAMMING</span>
-                  </div>
-                  <h3 className="text-2xl font-medium text-white mb-2">
-                    Bookshop Management System &bull; C++ &amp; OOP Engine
-                  </h3>
-                  <p className="text-sm text-white/65 leading-relaxed mb-4">
-                    Foundational console-based library and inventory management architecture engineered in C++. Implemented custom class structures, encapsulated state management, dynamic book catalog search, and CRUD file storage operations modeling core computer science invariants.
-                  </p>
-                  <div className="flex flex-wrap gap-2 text-xs text-white/60">
-                    <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">C++</span>
-                    <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Data Structures (DSA)</span>
-                    <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Object-Oriented Programming (OOP)</span>
-                    <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">CRUD Logic</span>
-                  </div>
+            {/* Project 5: CodeBuddy */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 flex flex-col justify-between hover:border-white/40 transition-colors duration-300 group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-white/40 mb-3">
+                  <span>FULL-STACK PLATFORM</span>
+                  <span>DEVELOPER COLLABORATION</span>
                 </div>
-                <div className="flex flex-col items-start md:items-end justify-between self-stretch pt-2 md:pt-0">
-                  <span className="text-xs font-mono text-white/50 mb-4">ALGORITHMIC PERSISTENCE</span>
+                <h3 className="text-2xl font-medium text-white mb-2 group-hover:text-white transition-colors">
+                  CodeBuddy
+                </h3>
+                <div className="text-xs font-mono text-white/50 mb-3">
+                  Project Collaboration &amp; Community Hub
+                </div>
+                <p className="text-sm text-white/65 leading-relaxed mb-6">
+                  Full-stack collaboration platform enabling developers and students to create, join, and manage software projects, share updates on an interactive developer feed, and participate in events with Google authentication.
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs text-white/60 mb-6">
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">React</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">TypeScript</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Node.js</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">PostgreSQL</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Vercel</span>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-white/50">FULL-STACK COMMUNITY</span>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/CodeBuddy" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: CodeBuddy')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 6: VocaMate */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 flex flex-col justify-between hover:border-white/40 transition-colors duration-300 group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-white/40 mb-3">
+                  <span>CONVERSATIONAL VOICE AI</span>
+                  <span>MURF AI HACKATHON</span>
+                </div>
+                <h3 className="text-2xl font-medium text-white mb-2 group-hover:text-white transition-colors">
+                  VocaMate
+                </h3>
+                <div className="text-xs font-mono text-white/50 mb-3">
+                  Full-Stack AI Voice Assistant
+                </div>
+                <p className="text-sm text-white/65 leading-relaxed mb-6">
+                  Full-stack conversational AI voice assistant built with React and Node.js. Combines Web Speech API voice input, natural text-to-speech via Murf AI, and multi-provider LLM orchestration (Gemini &amp; OpenAI) with multi-language support.
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs text-white/60 mb-6">
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">React</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Node.js / Express</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Web Speech API</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Murf AI</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Gemini API</span>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-white/50">VOICE AI ORCHESTRATION</span>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/Vocamate-Voice_Assistant" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: VocaMate')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 7: SmartRead AI */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 flex flex-col justify-between hover:border-white/40 transition-colors duration-300 group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-white/40 mb-3">
+                  <span>CHROME EXTENSION // MV3</span>
+                  <span>ON-DEVICE NLP</span>
+                </div>
+                <h3 className="text-2xl font-medium text-white mb-2 group-hover:text-white transition-colors">
+                  SmartRead AI
+                </h3>
+                <div className="text-xs font-mono text-white/50 mb-3">
+                  Browser-Native Reading &amp; Summarization Assistant
+                </div>
+                <p className="text-sm text-white/65 leading-relaxed mb-6">
+                  Privacy-friendly Chrome extension that summarizes, translates, proofreads, and reads webpages aloud directly inside the browser using Chrome&apos;s built-in Summarizer, Translator, and Language Detector APIs with local Markdown export.
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs text-white/60 mb-6">
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">JavaScript</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Chrome Extension MV3</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Chrome Built-in AI</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">On-device AI</span>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-white/50">BROWSER-NATIVE AI</span>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/smartread-ai" />
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('Project: SmartRead AI')}
+                    className="action-pill text-xs px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-black hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 8: Bookshop Management System */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 flex flex-col justify-between hover:border-white/40 transition-colors duration-300 group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-white/40 mb-3">
+                  <span>SYSTEMS PROGRAMMING</span>
+                  <span>C++ &amp; OOP</span>
+                </div>
+                <h3 className="text-2xl font-medium text-white mb-2 group-hover:text-white transition-colors">
+                  Bookshop Management System
+                </h3>
+                <div className="text-xs font-mono text-white/50 mb-3">
+                  C++ &amp; Object-Oriented Storage Engine
+                </div>
+                <p className="text-sm text-white/65 leading-relaxed mb-6">
+                  Foundational console-based library and inventory management architecture engineered in C++. Implemented custom class structures, encapsulated state management, dynamic book catalog search, and CRUD file storage operations modeling core computer science invariants.
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs text-white/60 mb-6">
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">C++</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">Data Structures (DSA)</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">OOP</span>
+                  <span className="px-3 py-1 rounded-full border border-white/15 bg-white/5">CRUD Logic</span>
+                </div>
+              </div>
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-white/50">ALGORITHMIC PERSISTENCE</span>
+                <div className="flex items-center gap-2 ml-auto">
+                  <GitHubButton href="https://github.com/Kushanware/Bookshop-Management-System" />
                   <button
                     type="button"
                     onClick={() => onOpenModal('Project: C++ Bookshop Management System')}
@@ -304,55 +468,105 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-6">
             
             {/* Bio summary (Terminal Widget) */}
             <TerminalWidget />
 
             {/* Education details */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
-                <span className="text-xs font-mono text-white/40 tracking-wider">EDUCATION // DEGREE</span>
-                <div className="mt-4">
-                  <h4 className="text-lg font-medium text-white">
-                    Priyadarshini College of Engineering, Nagpur
-                  </h4>
-                  <p className="text-sm text-white/70 mt-1">
-                    Bachelor of Technology in Information Technology
-                  </p>
-                  <div className="flex items-center gap-3 mt-3 text-xs font-mono">
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 text-white font-medium border border-white/15">
-                      Aug 2023 &ndash; Jun 2027
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-950/50 text-emerald-300 font-semibold border border-emerald-500/20">
-                      CGPA: 7.5 / 10
-                    </span>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-white/10">
-                    <span className="text-xs font-mono text-white/40 block mb-2">RELEVANT COURSEWORK</span>
-                    <div className="flex flex-wrap gap-2 text-xs text-white/70">
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Data Structures &amp; Algorithms</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Object-Oriented Programming (OOP)</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Database Management Systems (DBMS)</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Operating Systems</span>
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+              <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 h-full flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-mono text-white/40 tracking-wider">EDUCATION // DEGREE</span>
+                  <div className="mt-4">
+                    <h4 className="text-lg font-medium text-white">
+                      Priyadarshini College of Engineering, Nagpur
+                    </h4>
+                    <p className="text-sm text-white/70 mt-1">
+                      Bachelor of Technology in Information Technology
+                    </p>
+                    <div className="flex items-center gap-3 mt-3 text-xs font-mono">
+                      <span className="px-2.5 py-1 rounded-full bg-white/10 text-white font-medium border border-white/15">
+                        Aug 2023 &ndash; Jun 2027
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-emerald-950/50 text-emerald-300 font-semibold border border-emerald-500/20">
+                        CGPA: 7.58 / 10
+                      </span>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Open Source Contribution Badge */}
-              <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
-                <span className="text-xs font-mono text-white/40 tracking-wider">OPEN SOURCE</span>
-                <h4 className="text-base font-medium text-white mt-2">
-                  GirlScript Summer of Code (GSSoC &apos;25)
-                </h4>
-                <p className="text-xs text-white/60 mt-1.5 leading-relaxed">
-                  Actively contributed code optimizations and bug fixes to open-source algorithmic repositories and AI integration tools.
-                </p>
+                <div className="mt-5 pt-4 border-t border-white/10">
+                  <span className="text-xs font-mono text-white/40 block mb-2">RELEVANT COURSEWORK</span>
+                  <div className="flex flex-wrap gap-2 text-xs text-white/70">
+                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Data Structures &amp; Algorithms</span>
+                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Object-Oriented Programming (OOP)</span>
+                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Database Management Systems (DBMS)</span>
+                    <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Operating Systems</span>
+                  </div>
+                </div>
               </div>
             </div>
 
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            {/* Internship Experience */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="flex items-center justify-between text-xs font-mono mb-2">
+                <span className="text-white/40 tracking-wider">EXPERIENCE // INTERNSHIP</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15">
+                  Feb&ndash;Apr 2026
+                </span>
+              </div>
+              <h4 className="text-base font-medium text-white mt-2">
+                Project Intern &mdash; Software Testing &amp; Designing
+              </h4>
+              <p className="text-xs font-mono text-white/50 mt-0.5">
+                IT-NetworkZ, Nagpur
+              </p>
+              <p className="text-xs text-white/60 mt-2 leading-relaxed">
+                Performed manual testing on a live website to identify functional, UI, and usability defects, documented Excel-based test cases and test reports, and designed certificate and card templates in Canva for the platform&apos;s data-generation workflow.
+              </p>
+            </div>
+
+            {/* Volunteering */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="flex items-center justify-between text-xs font-mono mb-2">
+                <span className="text-white/40 tracking-wider">VOLUNTEERING // TECHFEST</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15">
+                  2025
+                </span>
+              </div>
+              <h4 className="text-base font-medium text-white mt-2">
+                Volunteer &mdash; IIT Bombay Techfest (Nagpur Zonal)
+              </h4>
+              <p className="text-xs font-mono text-white/50 mt-0.5">
+                Priyadarshini College of Engineering, Nagpur
+              </p>
+              <p className="text-xs text-white/60 mt-2 leading-relaxed">
+                Coordinated event operations and managed a technical quiz competition for 150 students during the IIT Bombay Techfest Nagpur Zonal hosted at PCE Nagpur.
+              </p>
+            </div>
+
+            {/* Open Source Contribution Badge */}
+            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="flex items-center justify-between text-xs font-mono mb-2">
+                <span className="text-white/40 tracking-wider">OPEN SOURCE</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15">
+                  2025
+                </span>
+              </div>
+              <h4 className="text-base font-medium text-white mt-2">
+                GirlScript Summer of Code (GSSoC &apos;25)
+              </h4>
+              <p className="text-xs font-mono text-white/50 mt-0.5">
+                Open-Source Contributor
+              </p>
+              <p className="text-xs text-white/60 mt-2 leading-relaxed">
+                Actively contributed code optimizations and bug fixes to open-source algorithmic repositories and AI integration tools.
+              </p>
+            </div>
           </div>
         </motion.section>
 
@@ -382,10 +596,10 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
             
             {/* Category 1: Languages */}
-            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
+            <div className="lg:col-span-2 bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
               <span className="text-xs font-mono text-white/40">01 // LANGUAGES</span>
               <h3 className="text-lg font-medium text-white mt-2 mb-4">Programming</h3>
               <ul className="space-y-3 text-sm text-white/70">
@@ -405,7 +619,7 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
             </div>
 
             {/* Category 2: Core Computer Science */}
-            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
+            <div className="lg:col-span-2 bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
               <span className="text-xs font-mono text-white/40">02 // COMPUTER SCIENCE</span>
               <h3 className="text-lg font-medium text-white mt-2 mb-4">Core Fundamentals</h3>
               <ul className="space-y-3 text-sm text-white/70">
@@ -429,7 +643,7 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
             </div>
 
             {/* Category 3: AI & Automation */}
-            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
+            <div className="lg:col-span-2 bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
               <span className="text-xs font-mono text-white/40">03 // AI &amp; AUTOMATION</span>
               <h3 className="text-lg font-medium text-white mt-2 mb-4">Intelligent Systems</h3>
               <ul className="space-y-3 text-sm text-white/70">
@@ -438,8 +652,8 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                   <span className="text-xs font-mono text-white/40">Multimodal</span>
                 </li>
                 <li className="flex items-center justify-between border-b border-white/5 pb-2">
-                  <span className="font-medium text-white">Gemini Nano</span>
-                  <span className="text-xs font-mono text-white/40">On-Device AI</span>
+                  <span className="font-medium text-white">On-device AI</span>
+                  <span className="text-xs font-mono text-white/40">Local Inference</span>
                 </li>
                 <li className="flex items-center justify-between border-b border-white/5 pb-2">
                   <span className="font-medium text-white">Claude &amp; Copilot</span>
@@ -453,7 +667,7 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
             </div>
 
             {/* Category 4: Tools & Vision */}
-            <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
+            <div className="lg:col-span-3 bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
               <span className="text-xs font-mono text-white/40">04 // TOOLS &amp; VISION</span>
               <h3 className="text-lg font-medium text-white mt-2 mb-4">Vision &amp; Web APIs</h3>
               <ul className="space-y-3 text-sm text-white/70">
@@ -472,6 +686,34 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                 <li className="flex items-center justify-between">
                   <span className="font-medium text-white">Git / Streamlit</span>
                   <span className="text-xs font-mono text-white/40">Pipelines</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Category 5: DevOps */}
+            <div className="sm:col-span-2 lg:col-span-3 bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-6 hover:border-white/40 transition-colors">
+              <span className="text-xs font-mono text-white/40">05 // DEVOPS &amp; INFRA</span>
+              <h3 className="text-lg font-medium text-white mt-2 mb-4">DevOps</h3>
+              <ul className="space-y-3 text-sm text-white/70">
+                <li className="flex items-center justify-between border-b border-white/5 pb-2">
+                  <span className="font-medium text-white">Linux</span>
+                  <span className="text-xs font-mono text-white/40">OS &amp; CLI</span>
+                </li>
+                <li className="flex items-center justify-between border-b border-white/5 pb-2">
+                  <span className="font-medium text-white">Git / GitHub</span>
+                  <span className="text-xs font-mono text-white/40">Version Control</span>
+                </li>
+                <li className="flex items-center justify-between border-b border-white/5 pb-2">
+                  <span className="font-medium text-white">Docker</span>
+                  <span className="text-xs font-mono text-amber-300/80">Learning</span>
+                </li>
+                <li className="flex items-center justify-between border-b border-white/5 pb-2">
+                  <span className="font-medium text-white">CI/CD</span>
+                  <span className="text-xs font-mono text-amber-300/80">Learning</span>
+                </li>
+                <li className="flex items-center justify-between">
+                  <span className="font-medium text-white">Bash</span>
+                  <span className="text-xs font-mono text-white/40">Scripting</span>
                 </li>
               </ul>
             </div>
@@ -505,9 +747,33 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
-            {/* Achievement 1 */}
+            {/* Achievement 1: Published Paper */}
+            <div className="bg-emerald-950/15 backdrop-blur-sm border border-emerald-500/30 rounded-2xl p-7 hover:border-emerald-400/55 transition-colors">
+              <div className="flex items-center justify-between text-xs font-mono mb-3">
+                <span className="text-emerald-300/75">PUBLISHED RESEARCH</span>
+                <span className="text-emerald-400 font-bold px-2 py-0.5 rounded bg-emerald-950/40 border border-emerald-500/20">
+                  PUBLISHED &bull; IJRPR
+                </span>
+              </div>
+              <h3 className="text-xl font-medium text-white mt-1 mb-2">
+                Published Paper &bull; FGA: Face Gesture Assistance
+              </h3>
+              <p className="text-sm text-white/65 leading-relaxed mb-3">
+                Published in the International Journal of Research Publication and Reviews (IJRPR), Vol 7 Issue 10, Oct 2026, pp. 7954&ndash;7960.
+              </p>
+              <a
+                href="https://doi.org/10.55248/gengpi.07.1026.34047"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 underline hover:text-emerald-200 transition-colors"
+              >
+                DOI: 10.55248/gengpi.07.1026.34047 &rarr;
+              </a>
+            </div>
+
+            {/* Achievement 2 */}
             <div className="bg-[#121212]/80 backdrop-blur-sm border border-white/15 rounded-2xl p-7 hover:border-white/40 transition-colors">
               <div className="flex items-center justify-between text-xs font-mono mb-3">
                 <span className="text-white/40">WEB3 COMPETITION</span>
@@ -579,7 +845,7 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                   Get in touch
                 </h2>
                 <p className="text-white/60 text-base sm:text-lg mt-3 leading-relaxed">
-                  Looking to connect regarding software engineering roles, AI capstone projects, or technical collaboration? Reach out directly to Kushkumar Shanware.
+                  Seeking a 6-month full-time DevOps internship, Dec 2026&ndash;May 2027. Reach out directly to Kushkumar Shanware for internship opportunities or technical collaboration.
                 </p>
               </div>
 
@@ -622,8 +888,8 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                   <div>
                     <div className="text-white font-medium mb-1">PROFILES</div>
                     <p>
-                      <a href="https://github.com" target="_blank" rel="noreferrer" className="underline hover:text-white">GitHub</a> &bull;{' '}
-                      <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="underline hover:text-white">LinkedIn</a><br />
+                      <a href="https://github.com/Kushanware" target="_blank" rel="noreferrer" className="underline hover:text-white">GitHub</a> &bull;{' '}
+                      <a href="https://linkedin.com/in/kushshanware" target="_blank" rel="noreferrer" className="underline hover:text-white">LinkedIn</a><br />
                       <span className="text-white/40">Portfolio Verified</span>
                     </p>
                   </div>
@@ -673,7 +939,7 @@ export default function ContentSections({ onOpenModal }: ContentSectionsProps) {
                       required
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
-                      placeholder="Inquiry regarding software engineering opportunities, AI capstone collaboration, or technical discussions..."
+                      placeholder="Inquiry regarding the 6-month DevOps internship (Dec 2026–May 2027), engineering roles, or technical collaboration..."
                       className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white/60 transition-colors resize-none"
                     />
                   </div>

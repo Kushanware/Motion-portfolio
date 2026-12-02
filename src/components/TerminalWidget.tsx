@@ -47,24 +47,31 @@ export default function TerminalWidget() {
         break;
       case 'about':
         output = `NAME: Kushkumar Shanware
-ROLE: AI & Software Engineer
+ROLE: Final-Year B.Tech IT Student (CGPA: 7.58/10)
+FOCUS: AI Systems, Software Engineering & DevOps (Learning)
+SEEKING: 6-Month Internship (Dec 2026 - May 2027)
 LOCATION: Nagpur, Maharashtra, India
 
 SUMMARY:
-Tech-focused problem solver with an obsession for computer vision, AI APIs, and algorithmic efficiency. Strong fundamentals in C++, Data Structures (DSA), and Object-Oriented Programming (OOP).`;
+Tech-focused problem solver building computer vision, AI, and full-stack systems while expanding into Linux, Docker, CI/CD, and Bash. Strong fundamentals in C++, DSA, and OOP.`;
         break;
       case 'skills':
         output = `TECHNICAL STACK:
 - Languages: C++, Python, JavaScript/TypeScript
-- AI/ML: Google Gemini Nano, MediaPipe, Prompt Engineering
+- AI/ML: Google Gemini API, On-device AI, MediaPipe, Prompt Engineering
+- DevOps: Linux, Git/GitHub, Docker (learning), CI/CD (learning), Bash
 - Domains: Computer Vision, Backend Architectures, Data Structures`;
         break;
       case 'projects':
         output = `FEATURED PROJECTS:
-1. ResumeCheck Pro (Gemini AI API, PyMuPDF)
-2. Shardeum PayFi Hub (Web3, Smart Contracts)
-3. Smart Energy Theft Detection (Python, Anomaly Detection)
-4. C++ Bookshop Management System (OOP, File Handling)`;
+1. FGA: Face Gesture Assistance (Python, MediaPipe, OpenCV, PySide6, Offline ASR, IJRPR Paper)
+2. CodeBuddy (React, TypeScript, Node.js, PostgreSQL)
+3. VocaMate (React, Node.js, Web Speech API, Murf AI)
+4. SmartRead AI (Chrome Extension MV3, Chrome Built-in AI)
+5. ResumeCheck Pro (Gemini AI API, PyMuPDF, Streamlit)
+6. Shardeum PayFi Hub (Web3, Smart Contracts)
+7. Smart Energy Theft Detection (Python, Anomaly Detection)
+8. C++ Bookshop Management System (OOP, File Handling)`;
         break;
       case 'contact':
         output = `CONTACT CHANNELS:
@@ -73,8 +80,8 @@ Phone: +91-7058051975
 Location: Nagpur, India`;
         break;
       case 'resume':
-        output = `RESUME LINK:
-https://drive.google.com/file/d/1XTxzlmZCFvgsci8d8vGV29ch-azxHFxQ/view?usp=sharing`;
+        output = `RESUME PDF:
+${window.location.origin}/Kushkumar_Shanware_Resume.pdf`;
         break;
       case 'github':
         setHistory((prev) => [
@@ -83,14 +90,14 @@ https://drive.google.com/file/d/1XTxzlmZCFvgsci8d8vGV29ch-azxHFxQ/view?usp=shari
           { type: 'output', text: 'Fetching live data from GitHub API...' }
         ]);
         
-        fetch('https://api.github.com/users/Kushkumar-Shanware')
+        fetch('https://api.github.com/users/Kushanware')
           .then(res => res.json())
           .then(data => {
             const bio = data.bio ? `\nBIO: ${data.bio}` : '';
-            const out = `GITHUB PROFILE: Kushkumar-Shanware
+            const out = `GITHUB PROFILE: ${data.login || 'Kushanware'}
 REPOSITORIES: ${data.public_repos}
 FOLLOWERS: ${data.followers}${bio}
-URL: ${data.html_url}`;
+URL: ${data.html_url || 'https://github.com/Kushanware'}`;
             setHistory(prev => [...prev, { type: 'output', text: out }]);
           })
           .catch(() => {

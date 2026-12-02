@@ -23,7 +23,7 @@ export default function App() {
   }, []);
 
   const handlePillClick = (label: string) => {
-    if (label === 'BUG: AI Accessibility' || label === 'ResumeCheck Pro' || label === 'Selected Works') {
+    if (label === 'FGA: AI Accessibility' || label === 'BUG: AI Accessibility' || label === 'ResumeCheck Pro' || label === 'Selected Works') {
       const el = document.getElementById('projects');
       if (el) {
         const offset = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 80);
